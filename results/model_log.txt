@@ -1,0 +1,45 @@
+Task 01 - Specify logic - reference model log
+Equation : y = ~reset & enable & input_a & input_b   (sum of minterms m7)
+Clocking : rising edge, synchronous active-high reset, reset has priority
+Source   : input/practice-data.csv (original, read-only)
+
+Loaded 16 records, fields = ['case_id', 'reset', 'enable', 'input_a', 'input_b', 'expected_output']
+INIT     reset applied, y=0
+
+---- Part 1: truth table check ----
+T01  reset=0 enable=0 a=0 b=0  expected=0 observed=0  PASS
+T02  reset=0 enable=0 a=0 b=1  expected=0 observed=0  PASS
+T03  reset=0 enable=0 a=1 b=0  expected=0 observed=0  PASS
+T04  reset=0 enable=0 a=1 b=1  expected=0 observed=0  PASS
+T05  reset=0 enable=1 a=0 b=0  expected=0 observed=0  PASS
+T06  reset=0 enable=1 a=0 b=1  expected=0 observed=0  PASS
+T07  reset=0 enable=1 a=1 b=0  expected=0 observed=0  PASS
+T08  reset=0 enable=1 a=1 b=1  expected=1 observed=1  PASS
+T09  reset=1 enable=0 a=0 b=0  expected=0 observed=0  PASS
+T10  reset=1 enable=0 a=0 b=1  expected=0 observed=0  PASS
+T11  reset=1 enable=0 a=1 b=0  expected=0 observed=0  PASS
+T12  reset=1 enable=0 a=1 b=1  expected=0 observed=0  PASS
+T13  reset=1 enable=1 a=0 b=0  expected=0 observed=0  PASS
+T14  reset=1 enable=1 a=0 b=1  expected=0 observed=0  PASS
+T15  reset=1 enable=1 a=1 b=0  expected=0 observed=0  PASS
+T16  reset=1 enable=1 a=1 b=1  expected=0 observed=0  PASS
+Truth table: 16/16 rows match the equation
+
+---- Part 2: validation cases ----
+T01  Normal input: reset=0 enable=1 a=1 b=1 (practice row T08)
+     input    : {'case_id': 'V01', 'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1', 'expected_output': '1'}
+     expected : Accepted; y=1 after one clock
+     observed : Accepted; y=1
+     result   : PASS
+T02  Missing or empty input: input_b left blank
+     input    : {'case_id': 'V02', 'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '', 'expected_output': '1'}
+     expected : Rejected with C1 missing-value error; not filled in; model not clocked
+     observed : REJECTED: C1 missing value in 'input_b'; y unchanged (1)
+     result   : PASS
+T03  Constraint violation: input_a=2 (non-binary)
+     input    : {'case_id': 'V03', 'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1', 'expected_output': '0'}
+     expected : Rejected with C2 not-binary error; model not clocked
+     observed : REJECTED: C2 'input_a'='2' is not binary (0/1); y unchanged (1)
+     result   : PASS
+
+Summary: truth table 16/16 match; validation 3/3 PASS

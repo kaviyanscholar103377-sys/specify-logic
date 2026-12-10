@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: reset=0 enable=1 a=1 b=1 (practice row T08),Accepted; y=1 after one clock,Accepted; y=1,PASS,results/model_log.txt (T01); Verilog: results/sim_log.txt (V01)
+T02,Missing or empty input: input_b left blank,Rejected with C1 missing-value error; not filled in; model not clocked,REJECTED: C1 missing value in 'input_b'; y unchanged (1),PASS,results/model_log.txt (T02); Verilog: results/sim_log.txt (V02)
+T03,Constraint violation: input_a=2 (non-binary),Rejected with C2 not-binary error; model not clocked,REJECTED: C2 'input_a'='2' is not binary (0/1); y unchanged (1),PASS,results/model_log.txt (T03); Verilog: results/sim_log.txt (V03)
